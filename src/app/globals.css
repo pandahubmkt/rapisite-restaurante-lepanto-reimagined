@@ -1,49 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Cores Vermelho e Branco - Restaurante Lepanto */
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-300: #fca5a5;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
-  --color-red-800: #991b1b;
-  --color-red-900: #7f1d1d;
-  --color-red-950: #450a0a;
+  /* Sophisticated Palette */
+  --color-primary: #9B1B1B; /* Deep Sophisticated Red */
+  --color-primary-light: #C53030;
+  --color-accent: #B8860B; /* Dark Goldenrod for subtle luxury */
   
-  --color-white: #ffffff;
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
+  --color-white: #FFFFFF;
+  --color-cream: #F9F7F2;
+  --color-dark: #121212;
   
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-cream text-dark font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors duration-200;
+  .nav-link {
+    @apply relative text-dark/80 hover:text-primary transition-colors duration-300 text-xs font-semibold tracking-widest uppercase;
   }
   
-  .btn-secondary {
-    @apply bg-white text-red-700 border-2 border-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-red-50 transition-colors duration-200;
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
   }
-
-  .card {
-    @apply bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300;
+  
+  .nav-link:hover::after {
+    @apply w-full;
   }
-
-  .input-field {
-    @apply w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent;
+  
+  .btn-premium {
+    @apply relative overflow-hidden bg-primary text-white px-10 py-5 font-bold tracking-widest uppercase text-xs transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 active:translate-y-0;
+  }
+  
+  .btn-premium::before {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full bg-white/10 skew-x-[-20deg] transition-all duration-700;
+  }
+  
+  .btn-premium:hover::before {
+    @apply left-full;
+  }
+  
+  .btn-outline-premium {
+    @apply border border-primary/30 text-primary px-10 py-5 font-bold tracking-widest uppercase text-xs transition-all duration-500 hover:bg-primary hover:text-white hover:border-primary;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-6xl font-bold mb-6 text-dark;
+  }
+  
+  .section-subtitle {
+    @apply text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
   }
 }

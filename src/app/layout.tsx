@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bites&co | Cookies New York Style",
-  description: "Cookies New York style, quentinho por delivery. Peça agora!",
+  title: "Restaurante Lepanto | Alta Gastronomia & Sofisticação",
+  description: "Experiência gastronômica inesquecível com pratos premium e atendimento de excelência. Peça seu delivery de luxo agora.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="bg-cream-50 text-brown-800 font-sans antialiased">
+      <body>
         {children}
       </body>
     </html>
